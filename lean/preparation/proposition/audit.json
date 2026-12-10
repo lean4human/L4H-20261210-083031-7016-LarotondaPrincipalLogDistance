@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension one and the zero generator are included. A zero-dimensional matrix group is outside the stated positive-dimension convention.",
+      "clause": "matrix-domain-and-quantifiers",
+      "conclusion": "The Lean prefix places n, F and z under the same universal assertion whose consequent is the final distance equality.",
+      "definitions": "Fin n indexes the complex square matrices. Matrix.unitaryGroup is U(n) and skewAdjoint is the real Lie algebra of skew-Hermitian matrices.",
+      "dependencies": "The dimension and algebra come from §2.1. The universal reading of the Ad-invariant conjecture comes from §4.1 after Proposition 4.3.",
+      "hypotheses": "The implication 0 < n excludes dimension zero. F must satisfy the displayed predicate and z must be skew-Hermitian.",
+      "nonvacuity": "Each positive dimension admits the spectral norm and the zero generator, so this family of implications has genuine instances.",
+      "quantifiers": "The source takes arbitrary positive matrix dimension, then an arbitrary admissible norm and each admissible generator in that dimension.",
+      "scope_and_credit": "Gabriel Larotonda poses the finite-dimensional U(n) conjecture. The separate SU(n) statement in §4 uses a trace-zero Lie algebra.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The scalar zero is permitted. Negative scalars do not impose a symmetry law, and values of the ambient extension outside the algebra are unrestricted.",
+      "clause": "finsler-norm-laws",
+      "conclusion": "These are admissibility conditions on F in the universal claim. The explicit nonnegativity and F(0)=0 make the usual norm conventions manifest.",
+      "definitions": "F is a real-valued function with ambient matrix domain. Its restriction to the real Lie algebra is the Finsler norm used throughout.",
+      "dependencies": "The opening of §4 describes a subadditive, nondegenerate, positively homogeneous norm. §4.1 uses the corresponding norm on u(n).",
+      "hypotheses": "Lean enforces F(0)=0, nonnegativity, vanishing only at zero, subadditivity and nonnegative real homogeneity on the intended subspace.",
+      "nonvacuity": "The spectral norm restricts to a finite nondegenerate Finsler norm on this Lie algebra and provides an admissible example.",
+      "quantifiers": "The laws quantify over skew-Hermitian matrices, over pairs from that space for subadditivity and over nonnegative real scalars for homogeneity.",
+      "scope_and_credit": "The definition reflects the author’s general Finsler class. In particular the universal quantifier includes asymmetric as well as symmetric examples.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity and central unitaries act trivially. Noncentral unitaries are also included without restrictions on the spectrum.",
+      "clause": "adjoint-invariance",
+      "conclusion": "The norm is unchanged under this conjugation, exactly as in F(uxu*)=F(x) in the frozen assumptions.",
+      "definitions": "For a unitary u, star u is its adjoint and inverse. The conjugate u * z * star u lies in the same skew-Hermitian Lie algebra.",
+      "dependencies": "The norm axiom in §4 is carried to u(n) by §4.1. The use of Matrix.unitaryGroup implements the ordinary adjoint action of U(n).",
+      "hypotheses": "The Lean premises require u in Matrix.unitaryGroup and z in skewAdjoint. They impose no determinant-one condition.",
+      "nonvacuity": "Conjugation preserves the Euclidean operator norm, providing an example for every positive matrix dimension.",
+      "quantifiers": "The conjugation requirement is for every unitary u and every skew-Hermitian z of the same dimension.",
+      "scope_and_credit": "The statement uses conjugation invariance alone. The stronger two-sided unitarily invariant class from §2.1 has a separate known theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero both norms vanish. Positive multiples of the spectral norm with factor at least one satisfy the stated inequality.",
+      "clause": "spectral-domination",
+      "conclusion": "The inequality holds throughout the Lie algebra and gives the normalization of the class of norms over which the distance equation is universal.",
+      "definitions": "Matrix.toEuclideanCLM gives the linear operator on the Euclidean complex coordinate space, so its norm is the operator norm written with subscript infinity.",
+      "dependencies": "Section 4.1 applies spectral domination to u(n). Equation (4) gives the analogous inequality on su(n), and the text there explicitly notes that only the inequality is used.",
+      "hypotheses": "The admissibility inequality is the operator norm of x at most F(x). There is no rank-one equality condition or requirement of a sharp scaling constant.",
+      "nonvacuity": "The spectral norm itself meets the inequality with equality and satisfies the remaining Finsler axioms.",
+      "quantifiers": "The normalization must hold for every skew-Hermitian argument x, independently of the particular generator z selected for the conjecture.",
+      "scope_and_credit": "The bound is a hypothesis in Larotonda’s general U(n) question. The rank-one normalization of the stronger class in §2.1 has its own role.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The partition includes both endpoints. Differentiability on the interior of each piece suffices for the length integral up to the finite set of junctions.",
+      "clause": "unitary-curves-and-endpoints",
+      "conclusion": "The definition admits curves starting at u and ending at v, implementing the directed comparison stipulated in the manuscript.",
+      "definitions": "PiecewiseSmooth specifies a strictly increasing partition from 0 to 1 with smoothness on the closed pieces. IsCurve adds the endpoints and unitarity.",
+      "dependencies": "Section 2.1 defines length on piecewise smooth curves. The opening of §4 specifies the endpoint order when F may be asymmetric.",
+      "hypotheses": "Unitarity and continuity are required on the full closed interval. There are no extra restrictions on the spectral norm, trace, or winding of a competitor.",
+      "nonvacuity": "For the target pair the one-piece smooth path t ↦ exp(tz) is unitary and gives an admissible curve, including the constant path at z=0.",
+      "quantifiers": "For each ordered endpoint pair the infimum ranges over all curves in U(n) that are continuous on the unit interval and smooth on the pieces of a finite partition.",
+      "scope_and_credit": "The competitors here lie in the full matrix group U(n). Section 4.1 separately discusses a minimal lifting and its projection into a quotient.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At endpoints and partition junctions the ambient derivative can differ from a one-sided derivative. The integral ignores changes at finitely many points.",
+      "clause": "curve-length",
+      "conclusion": "The displayed integral and Lean nonnegative integral represent the same length. Admissible smooth pieces and finite-dimensional norm bounds give finite length.",
+      "definitions": "The inverse γ(t)⁻¹ is star (γ t) for a unitary value, and deriv γ t is the velocity, so their product is the left logarithmic velocity.",
+      "dependencies": "The length formula is in §2.1 and is recalled in the opening of §4. Ambient differentiation, conjugate transpose and ofReal encode that formula.",
+      "hypotheses": "On smooth-piece interiors this velocity is skew-Hermitian, so the hypotheses on F give a nonnegative value and ofReal preserves that value.",
+      "nonvacuity": "A constant unitary curve gives length zero. A one-parameter exponential curve has constant left logarithmic velocity on the interval interior.",
+      "quantifiers": "The length functional integrates over the whole unit time interval for each admissible curve, with the integrand determined by the curve and F.",
+      "scope_and_credit": "The functional uses left logarithmic velocity in the original forward direction. Extending F to ambient matrices does not affect admissible lengths.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the endpoints coincide, the constant curve gives zero and no admissible length is negative. The empty-set convention is unused for the target pair.",
+      "clause": "directed-infimum",
+      "conclusion": "For the proposed equality the resulting distance is taken from I to exp z. Reversing the endpoints can change the value when F is asymmetric.",
+      "definitions": "The set passed to sInf consists exactly of lengths obtained from IsCurve u v and curveLength F. It is valued in the extended nonnegative reals.",
+      "dependencies": "The rectifiable distance is induced by the §2.1 length. The explicit order follows the convention at the start of §4.",
+      "hypotheses": "The first and second endpoints are fixed by IsCurve, and F is the same norm for all candidate curves.",
+      "nonvacuity": "The smooth exponential curve from I to exp z gives a finite length in the set, even when the generator meets the spectral bound with equality.",
+      "quantifiers": "The distance uses the infimum of every admissible curve length for each fixed ordered pair, with no assumption that a minimum is attained.",
+      "scope_and_credit": "The paper uses a directed group distance in this conjecture. Quotient distances and the choice or uniqueness of lifts belong to other aims of the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The weak inequality includes the boundary π, where exp z can have eigenvalue −1. Both the matrix exponential and the stated distance remain defined there.",
+      "clause": "closed-bound-and-equality",
+      "conclusion": "The exact consequent is d_F(I,e^z)=F(z). Lean registers the positive equality as a proposition even though the paper asks whether it holds.",
+      "definitions": "I is the identity matrix, exp is the matrix exponential written e^z, and ENNReal.ofReal embeds the nonnegative F(z) as a finite distance value.",
+      "dependencies": "The equation and the weak bound are the final sentence of §4.1. The analytic principal logarithm of §2.1 explains the label while the text quantifies z directly.",
+      "hypotheses": "The operator norm of z is at most π. The antecedent does not require a logarithm of the endpoint to lie in an analytic branch.",
+      "nonvacuity": "The spectral norm is admissible and zero meets the spectral bound. A smooth exponential path joins the two endpoints for all eligible z.",
+      "quantifiers": "The implication applies to every skew-Hermitian z for every admissible F in every positive dimension, with the operator-norm bound on z alone.",
+      "scope_and_credit": "Larotonda’s original conjecture is the registered target. TrureTuring’s separately credited result is its negation for the full norm class.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "299e7ce11765f458481603913f5fc3887293b5b10105150eab194e40a3b3e19f",
+  "repository": "lean4human/L4H-20261210-083031-7016-LarotondaPrincipalLogDistance",
+  "reviewer_operation": "site-review-Eb4iO6Zf7CH0h2WZIJjjzCQn0Zu-wQT6dD86D1wtfbg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Reading §2.1 and the opening of §4 with §4.1 gives the matrix domain, admissible norm axioms and normalization, directed length and distance, and the final weak spectral bound with exact equality. The original universal equality is present in the frozen Lean target and the two submitted readings. Theorem 2.1 and the quotient results concern separate hypotheses or conclusions. The later formal refutation leaves the original registration and attribution intact.",
+  "source_digest": "95412d7938c59c07b1e5a0a6d4b2613d68dd2201ef6f10be3f417618b8e68fb4",
+  "target_id": "proposition"
+}
