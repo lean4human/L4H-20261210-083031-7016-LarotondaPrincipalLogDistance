@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-083031-7016-LarotondaPrincipalLogDistance",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $U(n)$ be the group of complex unitary $n\\times n$ matrices and let $\\mathfrak{u}(n)$ be its real Lie algebra of skew-Hermitian matrices. Let $F$ be an Ad-invariant Finsler norm on $\\mathfrak{u}(n)$ satisfying $\\|x\\|_\\infty\\le F(x)$ for every $x\\in\\mathfrak{u}(n)$, where $\\|\\cdot\\|_\\infty$ denotes the operator norm induced by the Euclidean norm on $\\mathbb C^n$.\n\nFor $u,v\\in U(n)$, define $d_F(u,v)$ as the infimum over all piecewise smooth curves $\\gamma:[0,1]\\to U(n)$ with $\\gamma(0)=u$ and $\\gamma(1)=v$ of the lengths\n$$L_F(\\gamma)=\\int_0^1 F\\bigl(\\gamma(t)^{-1}\\gamma'(t)\\bigr)\\,dt.$$\n\nMust the following equality hold for every $z\\in\\mathfrak{u}(n)$ with $\\|z\\|_\\infty\\le\\pi$?\n\n$$d_F(I,e^z)=F(z)$$",
+          "title": "Larotonda’s principal-logarithm distance conjecture on the unitary group",
+          "value": "The equality would identify the directed distance to a unitary exponential with the length of its one-parameter path for every generator of operator norm at most π. It asks how far Ad-invariance can control global minimality."
+        },
+        "zh": {
+          "statement": "对任意正整数 $n$，设 $U(n)$ 为复 $n\\times n$ 酉矩阵群，$\\mathfrak{u}(n)$ 为由斜 Hermitian 矩阵组成的实李代数。设 $F$ 是 $\\mathfrak{u}(n)$ 上的 Ad 不变 Finsler 范数，且对每个 $x\\in\\mathfrak{u}(n)$ 都有 $\\|x\\|_\\infty\\le F(x)$，其中 $\\|\\cdot\\|_\\infty$ 是由 $\\mathbb C^n$ 的欧氏范数诱导的算子范数。\n\n对 $u,v\\in U(n)$，定义 $d_F(u,v)$ 为所有满足 $\\gamma(0)=u$、$\\gamma(1)=v$ 的分段光滑曲线 $\\gamma:[0,1]\\to U(n)$ 的长度下确界，曲线长度为\n$$L_F(\\gamma)=\\int_0^1 F\\bigl(\\gamma(t)^{-1}\\gamma'(t)\\bigr)\\,dt.$$\n\n下列等式是否对每个满足 $\\|z\\|_\\infty\\le\\pi$ 的 $z\\in\\mathfrak{u}(n)$ 成立？\n\n$$d_F(I,e^z)=F(z)$$",
+          "title": "Larotonda 的酉群主对数距离猜想",
+          "value": "该等式将给出谱半径 π 范围内从恒等矩阵到酉矩阵指数的有向距离，并把它表示为单参数曲线的长度。问题考察 Ad 不变性在多大范围内能保证曲线的全局极小性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Gabriel Larotonda"
+        ],
+        "locator": "§4.1, final sentence after Proposition 4.3, printed and PDF p. 7. Ad-invariant Finsler norms on u(n), normalized by spectral domination.",
+        "path": "README.md",
+        "prior_credit": "Gabriel Larotonda poses the conjecture in §4.1. Theorem 2.1 records the result for the unitarily invariant class. TrureTuring (The Omega Institute) refutes the general Ad-invariant claim at revision 1161e97e2525bf5f234321685d4420c8c52f30a4 in LarotondaPrincipalLogDistanceRefutation.result using a two-dimensional example.",
+        "revision": "7ee775f3c5176c81bce6b7bb6bb4e39f9cad96b9",
+        "sha256": "95412d7938c59c07b1e5a0a6d4b2613d68dd2201ef6f10be3f417618b8e68fb4"
+      },
+      "state": "preparing",
+      "target_digest": "d36fac35df5cafde0fe4b0572ea54ebc37c4f9eda5e05d14063d65d6296f907d"
+    }
+  }
 }
