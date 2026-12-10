@@ -24,6 +24,30 @@
           "value": "该等式将给出谱半径 π 范围内从恒等矩阵到酉矩阵指数的有向距离，并把它表示为单参数曲线的长度。问题考察 Ad 不变性在多大范围内能保证曲线的全局极小性。"
         }
       },
+      "review": {
+        "boundary_cases": "The closed bound includes π as well as zero. At the π boundary a matrix exponential is defined even if the endpoint has eigenvalue −1. A finite set of junctions has zero measure.",
+        "correspondence": {
+          "conclusion": "The target states exact equality of the directed distance from the identity to the exponential with the finite embedded value of the norm of z.",
+          "correspondence": "Fin n and the Euclidean operator norm match the source matrix domain. The unitary adjoint is the inverse, and the nonnegative integral agrees with length on admissible curves.",
+          "definitions": "U(n) consists of complex unitary matrices. Its real Lie algebra is skewAdjoint. The forward distance is the infimum of left-logarithmic-velocity lengths.",
+          "hypotheses": "All positive dimensions and all spectrally dominating Ad-invariant Finsler norms are quantified. The generator is skew-Hermitian and its operator norm is at most π.",
+          "reviewer": "site-review-Eb4iO6Zf7CH0h2WZIJjjzCQn0Zu-wQT6dD86D1wtfbg",
+          "scope": "This is the group-distance question in the last sentence of §4.1. The quantified Finsler class includes asymmetric norms. Quotient minimality and uniqueness are separate claims.",
+          "source_statement": "Gabriel Larotonda, arXiv:2610.31535v1, §4.1 after Proposition 4.3 on page 7, asks whether d(1,e^z)=F(z) whenever the spectral norm of z is at most π."
+        },
+        "dependencies": "The target imports Mathlib for matrix operations, unitary group and Lie algebra predicates, the Euclidean operator norm, the exponential, derivative, nonnegative integral and infimum.",
+        "domains": "Positive natural dimension, square complex matrices, their unitary group and its real skew-Hermitian Lie algebra. Ambient values of F outside the algebra do not enter admissible lengths.",
+        "evidence": {
+          "audit_sha256": "43c3ccab32d1fe049ded26eee3373eee43aed1f05cc7b27d087c60500e43d42e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "299e7ce11765f458481603913f5fc3887293b5b10105150eab194e40a3b3e19f"
+        },
+        "nonvacuity": "The ordinary operator norm satisfies the Finsler axioms and spectral domination in each positive dimension. For all admitted z there is an explicit smooth exponential path with the indicated endpoints.",
+        "preparer": "site-publication-7ee775f3c5176c81bce6b7bb6bb4e39f9cad96b9",
+        "reviewer": "site-review-Eb4iO6Zf7CH0h2WZIJjjzCQn0Zu-wQT6dD86D1wtfbg",
+        "source_sha256": "95412d7938c59c07b1e5a0a6d4b2613d68dd2201ef6f10be3f417618b8e68fb4",
+        "target_digest": "d36fac35df5cafde0fe4b0572ea54ebc37c4f9eda5e05d14063d65d6296f907d"
+      },
       "source": {
         "authors": [
           "Gabriel Larotonda"
@@ -34,7 +58,7 @@
         "revision": "7ee775f3c5176c81bce6b7bb6bb4e39f9cad96b9",
         "sha256": "95412d7938c59c07b1e5a0a6d4b2613d68dd2201ef6f10be3f417618b8e68fb4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d36fac35df5cafde0fe4b0572ea54ebc37c4f9eda5e05d14063d65d6296f907d"
     }
   }

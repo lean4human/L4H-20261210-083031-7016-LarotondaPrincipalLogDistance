@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let $U(n)$ be the group of complex unitary $n\\times n$ matrices and let $\\mathfrak{u}(n)$ be its real Lie algebra of skew-Hermitian matrices. Let $F$ be an Ad-invariant Finsler norm on $\\mathfrak{u}(n)$ satisfying $\\|x\\|_\\infty\\le F(x)$ for every $x\\in\\mathfrak{u}(n)$, where $\\|\\cdot\\|_\\infty$ denotes the operator norm induced by the Euclidean norm on $\\mathbb C^n$.",
+      "id": "matrix-domain-and-quantifiers",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n →\n    ∀ F : (Matrix (Fin n) (Fin n) ℂ) → ℝ, LarotondaPrincipalLogDistanceTarget.IsAdInvariantFinsler F →\n      ∀ z : (Matrix (Fin n) (Fin n) ℂ), z ∈ skewAdjoint ((Matrix (Fin n) (Fin n) ℂ)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "On $\\mathfrak{u}(n)$ the norm $F$ is nonnegative, vanishes exactly at $0$, is subadditive and is homogeneous for nonnegative real scalars.",
+      "id": "finsler-norm-laws",
+      "lean_fragment": "def LarotondaPrincipalLogDistanceTarget.IsAdInvariantFinsler {n : ℕ} (F : (Matrix (Fin n) (Fin n) ℂ) → ℝ) : Prop :=\n  F 0 = 0 ∧\n  (∀ z : (Matrix (Fin n) (Fin n) ℂ), z ∈ skewAdjoint ((Matrix (Fin n) (Fin n) ℂ)) → 0 ≤ F z) ∧\n  (∀ z : (Matrix (Fin n) (Fin n) ℂ), z ∈ skewAdjoint ((Matrix (Fin n) (Fin n) ℂ)) → (F z = 0 ↔ z =\n      0)) ∧\n  (∀ x y : (Matrix (Fin n) (Fin n) ℂ), x ∈ skewAdjoint ((Matrix (Fin n) (Fin n) ℂ)) → y ∈\n      skewAdjoint ((Matrix (Fin n) (Fin n) ℂ)) →\n    F (x + y) ≤ F x + F y) ∧\n  (∀ (r : ℝ) (z : (Matrix (Fin n) (Fin n) ℂ)), 0 ≤ r → z ∈ skewAdjoint ((Matrix (Fin n) (Fin n)\n      ℂ)) →\n    F (r • z) = r * F z) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Ad-invariance means $F(uxu^*)=F(x)$ for every $u\\in U(n)$ and $x\\in\\mathfrak{u}(n)$.",
+      "id": "adjoint-invariance",
+      "lean_fragment": "  (∀ (u z : (Matrix (Fin n) (Fin n) ℂ)), u ∈ Matrix.unitaryGroup (Fin n) ℂ →\n    z ∈ skewAdjoint ((Matrix (Fin n) (Fin n) ℂ)) → F (u * z * star u) = F z) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "satisfying $\\|x\\|_\\infty\\le F(x)$ for every $x\\in\\mathfrak{u}(n)$, where $\\|\\cdot\\|_\\infty$ denotes the operator norm induced by the Euclidean norm on $\\mathbb C^n$.",
+      "id": "spectral-domination",
+      "lean_fragment": "  (∀ z : (Matrix (Fin n) (Fin n) ℂ), z ∈ skewAdjoint ((Matrix (Fin n) (Fin n) ℂ)) →\n      ‖Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℂ) z‖ ≤ F z)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $u,v\\in U(n)$, define $d_F(u,v)$ as the infimum over all piecewise smooth curves $\\gamma:[0,1]\\to U(n)$ with $\\gamma(0)=u$ and $\\gamma(1)=v$ of the lengths",
+      "id": "unitary-curves-and-endpoints",
+      "lean_fragment": "def LarotondaPrincipalLogDistanceTarget.PiecewiseSmooth {n : ℕ} (γ : ℝ → (Matrix (Fin n) (Fin n) ℂ)) : Prop :=\n  ContinuousOn γ (Set.Icc (0 : ℝ) 1) ∧\n  ∃ (m : ℕ) (τ : Fin (m + 1) → ℝ),\n    τ 0 = 0 ∧ τ (Fin.last m) = 1 ∧ StrictMono τ ∧\n    ∀ j : Fin m, ContDiffOn ℝ ∞ γ (Set.Icc (τ j.castSucc) (τ j.succ))\n\n/-- The indicated endpoints and unitarity hold on the unit interval. -/\ndef LarotondaPrincipalLogDistanceTarget.IsCurve {n : ℕ} (u v : (Matrix (Fin n) (Fin n) ℂ)) (γ : ℝ → (Matrix (Fin n) (Fin n) ℂ)) : Prop\n    :=\n  LarotondaPrincipalLogDistanceTarget.PiecewiseSmooth γ ∧ γ 0 = u ∧ γ 1 = v ∧\n  ∀ t : ℝ, t ∈ Set.Icc (0 : ℝ) 1 → γ t ∈ Matrix.unitaryGroup (Fin n) ℂ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$L_F(\\gamma)=\\int_0^1 F\\bigl(\\gamma(t)^{-1}\\gamma'(t)\\bigr)\\,dt.$$",
+      "id": "curve-length",
+      "lean_fragment": "noncomputable def LarotondaPrincipalLogDistanceTarget.curveLength {n : ℕ} (F : (Matrix (Fin n) (Fin n) ℂ) → ℝ) (γ : ℝ → (Matrix (Fin\n    n) (Fin n) ℂ)) : ℝ≥0∞ :=\n  ∫⁻ t in Set.Icc (0 : ℝ) 1,\n    ENNReal.ofReal (F (star (γ t) * deriv γ t))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $u,v\\in U(n)$, define $d_F(u,v)$ as the infimum over all piecewise smooth curves $\\gamma:[0,1]\\to U(n)$ with $\\gamma(0)=u$ and $\\gamma(1)=v$ of the lengths",
+      "id": "directed-infimum",
+      "lean_fragment": "noncomputable def LarotondaPrincipalLogDistanceTarget.rectifiableDistance {n : ℕ} (F : (Matrix (Fin n) (Fin n) ℂ) → ℝ) (u v : (Matrix\n    (Fin n) (Fin n) ℂ)) : ℝ≥0∞ :=\n  sInf {L : ℝ≥0∞ | ∃ γ : ℝ → (Matrix (Fin n) (Fin n) ℂ), LarotondaPrincipalLogDistanceTarget.IsCurve u v γ ∧ L = LarotondaPrincipalLogDistanceTarget.curveLength F γ}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must the following equality hold for every $z\\in\\mathfrak{u}(n)$ with $\\|z\\|_\\infty\\le\\pi$?\n\n$$d_F(I,e^z)=F(z)$$",
+      "id": "closed-bound-and-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n →\n    ∀ F : (Matrix (Fin n) (Fin n) ℂ) → ℝ, LarotondaPrincipalLogDistanceTarget.IsAdInvariantFinsler F →\n      ∀ z : (Matrix (Fin n) (Fin n) ℂ), z ∈ skewAdjoint ((Matrix (Fin n) (Fin n) ℂ)) →\n          ‖Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℂ) z‖ ≤ Real.pi →\n        LarotondaPrincipalLogDistanceTarget.rectifiableDistance F 1 (NormedSpace.exp z) = ENNReal.ofReal (F z)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7ee775f3c5176c81bce6b7bb6bb4e39f9cad96b9",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses every positive dimension, spectral domination, the full class of piecewise smooth competitors and the closed operator-norm bound on the generator.",
+      "credit": "Gabriel Larotonda posed the conjecture in arXiv:2610.31535v1. TrureTuring supplied the separate formal refutation. Theorem 2.1 records the narrower unitarily invariant case.",
+      "motivation": "The question asks how far conjugation invariance alone guarantees that an exponential segment minimizes directed distance in the unitary group.",
+      "statement": "For each positive integer $n$, let $U(n)$ be the group of complex unitary $n\\times n$ matrices and let $\\mathfrak{u}(n)$ be its real Lie algebra of skew-Hermitian matrices. Let $F$ be an Ad-invariant Finsler norm on $\\mathfrak{u}(n)$ satisfying $\\|x\\|_\\infty\\le F(x)$ for every $x\\in\\mathfrak{u}(n)$, where $\\|\\cdot\\|_\\infty$ denotes the operator norm induced by the Euclidean norm on $\\mathbb C^n$.\n\nFor $u,v\\in U(n)$, define $d_F(u,v)$ as the infimum over all piecewise smooth curves $\\gamma:[0,1]\\to U(n)$ with $\\gamma(0)=u$ and $\\gamma(1)=v$ of the lengths\n$$L_F(\\gamma)=\\int_0^1 F\\bigl(\\gamma(t)^{-1}\\gamma'(t)\\bigr)\\,dt.$$\n\nMust the following equality hold for every $z\\in\\mathfrak{u}(n)$ with $\\|z\\|_\\infty\\le\\pi$?\n\n$$d_F(I,e^z)=F(z)$$",
+      "title": "Larotonda’s principal-logarithm distance conjecture on the unitary group"
+    },
+    "zh": {
+      "contribution": "形式化保留所有正维数、谱范数支配条件、全部分段光滑竞争曲线，以及斜 Hermitian 生成元的弱不等式上界。",
+      "credit": "原猜想由 Gabriel Larotonda 在指定预印本中提出。TrureTuring 给出独立形式化否证。论文定理 2.1 记载较强酉不变假设下的已知结果。",
+      "motivation": "问题考察一般共轭不变的 Finsler 范数能否保证酉群上的指数曲线在闭谱界内实现有向距离。",
+      "statement": "对任意正整数 $n$，设 $U(n)$ 为复 $n\\times n$ 酉矩阵群，$\\mathfrak{u}(n)$ 为由斜 Hermitian 矩阵组成的实李代数。设 $F$ 是 $\\mathfrak{u}(n)$ 上的 Ad 不变 Finsler 范数，且对每个 $x\\in\\mathfrak{u}(n)$ 都有 $\\|x\\|_\\infty\\le F(x)$，其中 $\\|\\cdot\\|_\\infty$ 是由 $\\mathbb C^n$ 的欧氏范数诱导的算子范数。\n\n对 $u,v\\in U(n)$，定义 $d_F(u,v)$ 为所有满足 $\\gamma(0)=u$、$\\gamma(1)=v$ 的分段光滑曲线 $\\gamma:[0,1]\\to U(n)$ 的长度下确界，曲线长度为\n$$L_F(\\gamma)=\\int_0^1 F\\bigl(\\gamma(t)^{-1}\\gamma'(t)\\bigr)\\,dt.$$\n\n下列等式是否对每个满足 $\\|z\\|_\\infty\\le\\pi$ 的 $z\\in\\mathfrak{u}(n)$ 成立？\n\n$$d_F(I,e^z)=F(z)$$",
+      "title": "Larotonda 的酉群主对数距离猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-083031-7016-LarotondaPrincipalLogDistance",
+  "review_scope": {
+    "boundary_cases": "The closed bound includes π as well as zero. At the π boundary a matrix exponential is defined even if the endpoint has eigenvalue −1. A finite set of junctions has zero measure.",
+    "correspondence": {
+      "conclusion": "The target states exact equality of the directed distance from the identity to the exponential with the finite embedded value of the norm of z.",
+      "correspondence": "Fin n and the Euclidean operator norm match the source matrix domain. The unitary adjoint is the inverse, and the nonnegative integral agrees with length on admissible curves.",
+      "definitions": "U(n) consists of complex unitary matrices. Its real Lie algebra is skewAdjoint. The forward distance is the infimum of left-logarithmic-velocity lengths.",
+      "hypotheses": "All positive dimensions and all spectrally dominating Ad-invariant Finsler norms are quantified. The generator is skew-Hermitian and its operator norm is at most π.",
+      "reviewer": "site-review-Eb4iO6Zf7CH0h2WZIJjjzCQn0Zu-wQT6dD86D1wtfbg",
+      "scope": "This is the group-distance question in the last sentence of §4.1. The quantified Finsler class includes asymmetric norms. Quotient minimality and uniqueness are separate claims.",
+      "source_statement": "Gabriel Larotonda, arXiv:2610.31535v1, §4.1 after Proposition 4.3 on page 7, asks whether d(1,e^z)=F(z) whenever the spectral norm of z is at most π."
+    },
+    "dependencies": "The target imports Mathlib for matrix operations, unitary group and Lie algebra predicates, the Euclidean operator norm, the exponential, derivative, nonnegative integral and infimum.",
+    "domains": "Positive natural dimension, square complex matrices, their unitary group and its real skew-Hermitian Lie algebra. Ambient values of F outside the algebra do not enter admissible lengths.",
+    "nonvacuity": "The ordinary operator norm satisfies the Finsler axioms and spectral domination in each positive dimension. For all admitted z there is an explicit smooth exponential path with the indicated endpoints.",
+    "preparer": "site-publication-7ee775f3c5176c81bce6b7bb6bb4e39f9cad96b9",
+    "reviewer": "site-review-Eb4iO6Zf7CH0h2WZIJjjzCQn0Zu-wQT6dD86D1wtfbg",
+    "source_sha256": "95412d7938c59c07b1e5a0a6d4b2613d68dd2201ef6f10be3f417618b8e68fb4",
+    "target_digest": "d36fac35df5cafde0fe4b0572ea54ebc37c4f9eda5e05d14063d65d6296f907d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gabriel Larotonda"
+    ],
+    "locator": "§4.1, final sentence after Proposition 4.3, printed and PDF p. 7. Ad-invariant Finsler norms on u(n), normalized by spectral domination.",
+    "path": "README.md",
+    "prior_credit": "Gabriel Larotonda poses the conjecture in §4.1. Theorem 2.1 records the result for the unitarily invariant class. TrureTuring (The Omega Institute) refutes the general Ad-invariant claim at revision 1161e97e2525bf5f234321685d4420c8c52f30a4 in LarotondaPrincipalLogDistanceRefutation.result using a two-dimensional example.",
+    "revision": "7ee775f3c5176c81bce6b7bb6bb4e39f9cad96b9",
+    "sha256": "95412d7938c59c07b1e5a0a6d4b2613d68dd2201ef6f10be3f417618b8e68fb4"
+  },
+  "source_digest": "95412d7938c59c07b1e5a0a6d4b2613d68dd2201ef6f10be3f417618b8e68fb4",
+  "sources": {
+    "README.md": {
+      "sha256": "95412d7938c59c07b1e5a0a6d4b2613d68dd2201ef6f10be3f417618b8e68fb4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Matrix.Norms.L2Operator ENNReal ContDiff\nopen MeasureTheory\n\n/-- The norm is defined on ambient matrices. Its norm laws apply on the skew-Hermitian subspace. -/\ndef LarotondaPrincipalLogDistanceTarget.IsAdInvariantFinsler {n : ℕ} (F : (Matrix (Fin n) (Fin n) ℂ) → ℝ) : Prop :=\n  F 0 = 0 ∧\n  (∀ z : (Matrix (Fin n) (Fin n) ℂ), z ∈ skewAdjoint ((Matrix (Fin n) (Fin n) ℂ)) → 0 ≤ F z) ∧\n  (∀ z : (Matrix (Fin n) (Fin n) ℂ), z ∈ skewAdjoint ((Matrix (Fin n) (Fin n) ℂ)) → (F z = 0 ↔ z =\n      0)) ∧\n  (∀ x y : (Matrix (Fin n) (Fin n) ℂ), x ∈ skewAdjoint ((Matrix (Fin n) (Fin n) ℂ)) → y ∈\n      skewAdjoint ((Matrix (Fin n) (Fin n) ℂ)) →\n    F (x + y) ≤ F x + F y) ∧\n  (∀ (r : ℝ) (z : (Matrix (Fin n) (Fin n) ℂ)), 0 ≤ r → z ∈ skewAdjoint ((Matrix (Fin n) (Fin n)\n      ℂ)) →\n    F (r • z) = r * F z) ∧\n  (∀ (u z : (Matrix (Fin n) (Fin n) ℂ)), u ∈ Matrix.unitaryGroup (Fin n) ℂ →\n    z ∈ skewAdjoint ((Matrix (Fin n) (Fin n) ℂ)) → F (u * z * star u) = F z) ∧\n  (∀ z : (Matrix (Fin n) (Fin n) ℂ), z ∈ skewAdjoint ((Matrix (Fin n) (Fin n) ℂ)) →\n      ‖Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℂ) z‖ ≤ F z)\n\n/-- The curve is continuous on the unit interval and smooth on each piece of a finite partition. -/\ndef LarotondaPrincipalLogDistanceTarget.PiecewiseSmooth {n : ℕ} (γ : ℝ → (Matrix (Fin n) (Fin n) ℂ)) : Prop :=\n  ContinuousOn γ (Set.Icc (0 : ℝ) 1) ∧\n  ∃ (m : ℕ) (τ : Fin (m + 1) → ℝ),\n    τ 0 = 0 ∧ τ (Fin.last m) = 1 ∧ StrictMono τ ∧\n    ∀ j : Fin m, ContDiffOn ℝ ∞ γ (Set.Icc (τ j.castSucc) (τ j.succ))\n\n/-- The indicated endpoints and unitarity hold on the unit interval. -/\ndef LarotondaPrincipalLogDistanceTarget.IsCurve {n : ℕ} (u v : (Matrix (Fin n) (Fin n) ℂ)) (γ : ℝ → (Matrix (Fin n) (Fin n) ℂ)) : Prop\n    :=\n  LarotondaPrincipalLogDistanceTarget.PiecewiseSmooth γ ∧ γ 0 = u ∧ γ 1 = v ∧\n  ∀ t : ℝ, t ∈ Set.Icc (0 : ℝ) 1 → γ t ∈ Matrix.unitaryGroup (Fin n) ℂ\n\n/-- Integrate the norm of the left logarithmic velocity. The adjoint is the inverse along a unitary curve. -/\nnoncomputable def LarotondaPrincipalLogDistanceTarget.curveLength {n : ℕ} (F : (Matrix (Fin n) (Fin n) ℂ) → ℝ) (γ : ℝ → (Matrix (Fin\n    n) (Fin n) ℂ)) : ℝ≥0∞ :=\n  ∫⁻ t in Set.Icc (0 : ℝ) 1,\n    ENNReal.ofReal (F (star (γ t) * deriv γ t))\n\n/-- Take the infimum of all admissible lengths in the direction from u to v. -/\nnoncomputable def LarotondaPrincipalLogDistanceTarget.rectifiableDistance {n : ℕ} (F : (Matrix (Fin n) (Fin n) ℂ) → ℝ) (u v : (Matrix\n    (Fin n) (Fin n) ℂ)) : ℝ≥0∞ :=\n  sInf {L : ℝ≥0∞ | ∃ γ : ℝ → (Matrix (Fin n) (Fin n) ℂ), LarotondaPrincipalLogDistanceTarget.IsCurve u v γ ∧ L = LarotondaPrincipalLogDistanceTarget.curveLength F γ}\n\n/-- The conjecture after Proposition 4.3 in Larotonda, arXiv:2610.31535v1, p. 7. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n →\n    ∀ F : (Matrix (Fin n) (Fin n) ℂ) → ℝ, LarotondaPrincipalLogDistanceTarget.IsAdInvariantFinsler F →\n      ∀ z : (Matrix (Fin n) (Fin n) ℂ), z ∈ skewAdjoint ((Matrix (Fin n) (Fin n) ℂ)) →\n          ‖Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℂ) z‖ ≤ Real.pi →\n        LarotondaPrincipalLogDistanceTarget.rectifiableDistance F 1 (NormedSpace.exp z) = ENNReal.ofReal (F z)\n",
+    "state": "preparing",
+    "target_digest": "d36fac35df5cafde0fe4b0572ea54ebc37c4f9eda5e05d14063d65d6296f907d"
+  },
+  "target_id": "proposition"
+}
